@@ -12,16 +12,245 @@ from logika import (
 
 st.set_page_config(
     page_title="TaskFlow - Sistem Pengelolaan Tugas & Deadline Mahasiswa",
-    layout="centered",
+    page_icon=":material/check_circle:",
+    layout="wide",
+)
+
+st.markdown(
+    """
+    <style>
+    :root {
+        --bg: #080d1a;
+        --panel: rgba(17, 27, 48, 0.82);
+        --panel-strong: #111b30;
+        --border: rgba(140, 174, 255, 0.14);
+        --text: #eef4ff;
+        --muted: #98a8c7;
+        --cyan: #66e3ff;
+        --violet: #9c87ff;
+        --green: #56d9a0;
+    }
+
+    .stApp {
+        background:
+            radial-gradient(circle at 85% 8%, rgba(89, 117, 255, 0.16), transparent 22rem),
+            radial-gradient(circle at 10% 28%, rgba(70, 221, 255, 0.08), transparent 20rem),
+            var(--bg);
+        color: var(--text);
+    }
+
+    [data-testid="stHeader"] {
+        background: transparent;
+    }
+
+    [data-testid="stMainBlockContainer"] {
+        max-width: 1180px;
+        padding-top: 2.2rem;
+        padding-bottom: 3rem;
+    }
+
+    h1, h2, h3, p, label, span {
+        color: var(--text);
+    }
+
+    .hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        margin-bottom: 1.2rem;
+        padding: 1.4rem 1.5rem;
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        background: linear-gradient(135deg, rgba(20, 32, 56, 0.96), rgba(12, 19, 35, 0.82));
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+        overflow: hidden;
+        position: relative;
+    }
+
+    .hero::after {
+        content: "";
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        right: -70px;
+        top: -110px;
+        border-radius: 50%;
+        border: 1px solid rgba(102, 227, 255, 0.24);
+        box-shadow: 0 0 40px rgba(102, 227, 255, 0.08);
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+    }
+
+    .brand-mark {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 15px;
+        background: linear-gradient(135deg, var(--cyan), var(--violet));
+        color: #07101f;
+        font-size: 1.35rem;
+        font-weight: 900;
+        box-shadow: 0 10px 30px rgba(102, 227, 255, 0.18);
+    }
+
+    .hero h1 {
+        margin: 0;
+        font-size: 1.65rem;
+        letter-spacing: -0.03em;
+    }
+
+    .hero p {
+        margin: 0.25rem 0 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+    }
+
+    .status-chip {
+        border: 1px solid rgba(86, 217, 160, 0.22);
+        background: rgba(86, 217, 160, 0.08);
+        color: #98ecc8;
+        border-radius: 999px;
+        padding: 0.48rem 0.75rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .metric-card {
+        min-height: 118px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 1rem 1.1rem;
+        background: var(--panel);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+    }
+
+    .metric-label {
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    .metric-value {
+        margin-top: 0.55rem;
+        color: var(--text);
+        font-size: 1.55rem;
+        line-height: 1.15;
+        font-weight: 800;
+    }
+
+    .metric-accent {
+        width: 38px;
+        height: 3px;
+        margin-top: 0.8rem;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--cyan), var(--violet));
+    }
+
+    [data-testid="stExpander"] {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: rgba(17, 27, 48, 0.68);
+    }
+
+    [data-testid="stExpander"] summary {
+        color: var(--text);
+    }
+
+    [data-testid="stForm"],
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        border: 1px solid var(--border) !important;
+        border-radius: 18px;
+        background: var(--panel);
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.14);
+    }
+
+    [data-testid="stForm"] {
+        padding: 1.15rem;
+    }
+
+    .section-heading {
+        margin: 0.25rem 0 0.8rem;
+        padding-bottom: 0.65rem;
+        border-bottom: 1px solid var(--border);
+        font-size: 1.12rem;
+        font-weight: 800;
+    }
+
+    .stTextInput input,
+    .stDateInput input,
+    [data-baseweb="select"] > div {
+        background: #0b1426 !important;
+        border-color: var(--border) !important;
+        color: var(--text) !important;
+        border-radius: 10px !important;
+    }
+
+    .stButton > button,
+    .stFormSubmitButton > button {
+        border: 1px solid rgba(102, 227, 255, 0.28);
+        border-radius: 10px;
+        background: linear-gradient(135deg, #6adcf7, #8f82ef);
+        color: #09111f;
+        font-weight: 800;
+        min-height: 44px;
+        box-shadow: 0 8px 22px rgba(102, 227, 255, 0.12);
+    }
+
+    .stButton > button:hover,
+    .stFormSubmitButton > button:hover {
+        border-color: rgba(102, 227, 255, 0.55);
+        color: #09111f;
+        transform: translateY(-1px);
+    }
+
+    [data-testid="stDataFrame"] {
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--panel);
+    }
+
+    [data-testid="stDivider"] {
+        border-color: var(--border);
+    }
+
+    [data-testid="stAlert"] {
+        border-radius: 12px;
+    }
+
+    @media (max-width: 700px) {
+        [data-testid="stMainBlockContainer"] {
+            padding-left: 0.7rem;
+            padding-right: 0.7rem;
+        }
+        .hero {
+            align-items: flex-start;
+        }
+        .status-chip {
+            display: none;
+        }
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
 )
 
 # Inisialisasi data awal pada session_state (contoh tugas kuliah STT-NF)
 if "daftar_tugas" not in st.session_state:
     hari_ini = date.today()
     st.session_state.daftar_tugas = [
-        TugasKelompok(
-            judul="Proyek Akhir Aplikasi Python Streamlit",
-            matkul="Dasar-Dasar Pemrograman",
+            TugasKelompok(
+                judul="Proyek Akhir Aplikasi Python Streamlit",
+                matkul="Dasar-Dasar Pemrograman",
             tanggal_deadline=hari_ini + timedelta(days=2),
             anggota_tim="Rafi, Anggota 2, Anggota 3, Anggota 4",
             tingkat_kesulitan="Sulit",
@@ -54,17 +283,30 @@ if "daftar_tugas" not in st.session_state:
     # Tandai tugas Sistem Operasi sebagai contoh yang sudah dikumpulkan
     st.session_state.daftar_tugas[4].tandai_selesai()
 
-st.title("TaskFlow")
-st.write("Sistem Pengelolaan Tugas & Deadline Mahasiswa")
+st.markdown(
+    """
+    <section class="hero">
+        <div class="brand">
+            <div class="brand-mark">TF</div>
+            <div>
+                <h1>TaskFlow</h1>
+                <p>Control center tugas & deadline mahasiswa</p>
+            </div>
+        </div>
+        <div class="status-chip">● SISTEM AKTIF</div>
+    </section>
+    """,
+    unsafe_allow_html=True,
+)
 
 # Panduan singkat cara pakai (bisa dibuka/tutup dengan st.expander)
 with st.expander("Cara Menggunakan Aplikasi TaskFlow"):
     st.write(
         """
-        1. **Pantau Ringkasan:** Lihat jumlah tugas aktif, tugas mendesak, dan persentase progres pada kartu metrik di atas.
-        2. **Tambah Tugas Baru:** Pilih kategori (*Individu* atau *Kelompok*), pilih mata kuliah, isi judul tugas sesuai Elena NF, tentukan deadline, lalu klik **Simpan Tugas**.
-        3. **Filter Daftar Tugas:** Gunakan menu filter di bagian bawah untuk melihat tugas berdasarkan mata kuliah atau status tertentu.
-        4. **Update Status Selesai:** Jika tugas sudah dikumpulkan, pilih tugas pada menu **Tandai Tugas Sudah Selesai** dan klik tombol konfirmasi.
+        1. **Pantau ringkasan** melalui kartu total, tugas aktif, urgensi, dan progres.
+        2. **Tambah tugas** dengan memilih kategori, mata kuliah, judul, deadline, dan tingkat kesulitan.
+        3. **Gunakan filter** untuk menyaring tugas berdasarkan mata kuliah atau status.
+        4. **Tandai selesai** pada tugas yang sudah dikumpulkan melalui aksi cepat.
         """
     )
 
@@ -73,15 +315,29 @@ stats = hitung_statistik_tugas(st.session_state.daftar_tugas)
 total_selesai_rekursif = hitung_tugas_selesai_rekursif(st.session_state.daftar_tugas)
 
 col1, col2, col3, col4 = st.columns(4)
-col1.metric("Total Tugas", stats["total"])
-col2.metric("Tugas Aktif", stats["aktif"])
-col3.metric("Mendesak (<=2 Hari)", stats["mendesak"])
-col4.metric("Progres Selesai", f"{stats['persen_selesai']}% ({total_selesai_rekursif})")
+metric_items = [
+    (col1, "Total Tugas", stats["total"]),
+    (col2, "Tugas Aktif", stats["aktif"]),
+    (col3, "Mendesak <= 2 Hari", stats["mendesak"]),
+    (col4, "Progres Selesai", f"{stats['persen_selesai']}%"),
+]
+for column, label, value in metric_items:
+    with column:
+        st.markdown(
+            f"""
+            <div class="metric-card">
+                <div class="metric-label">{label}</div>
+                <div class="metric-value">{value}</div>
+                <div class="metric-accent"></div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
 st.divider()
 
 # --- BAGIAN 2: FORM TAMBAH TUGAS BARU ---
-st.subheader("1. Tambah Tugas Kuliah")
+st.markdown('<div class="section-heading">01 &nbsp; Tambah Tugas Kuliah</div>', unsafe_allow_html=True)
 
 kategori_pilih = st.selectbox("Kategori Tugas:", ["Individu", "Kelompok"])
 
@@ -120,7 +376,7 @@ with st.form("form_tambah_tugas", clear_on_submit=True):
 st.divider()
 
 # --- BAGIAN 3: DAFTAR TUGAS, FILTER, & UPDATE STATUS ---
-st.subheader("2. Daftar & Status Deadline Tugas")
+st.markdown('<div class="section-heading">02 &nbsp; Daftar & Status Deadline</div>', unsafe_allow_html=True)
 
 opsi_filter_matkul = ["Semua"] + list(DAFTAR_MATKUL)
 
