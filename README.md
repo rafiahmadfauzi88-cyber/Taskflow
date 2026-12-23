@@ -9,4 +9,4 @@ https://rafiahmadfauzi88-cyber-taskflow-app-j6cmh4.streamlit.app/
 - **Rafi Ahmad Fauzi** (`0110226062`) — 
 - **Raden Ahmad Habibillah** (`[0110226098]`) — 
 - **Muhammad Abdul Malik** (`0110226175]`) — 
-- **[Nama Lengkap Anggota 4]** (`[NIM Anggota 4]`) — 
+- **[Laisha Nova Triyani Azzahra]** (`[0110226078]`) — 
